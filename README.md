@@ -1,6 +1,10 @@
-# n3dscrypt
+[![GitHub release](https://img.shields.io/github/v/release/bodgit/n3dscrypt)](https://github.com/bodgit/n3dscrypt/releases)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/bodgit/n3dscrypt/build.yml?branch=main)](https://github.com/bodgit/n3dscrypt/actions?query=workflow%3ABuild)
+[![Coverage Status](https://coveralls.io/repos/github/bodgit/n3dscrypt/badge.svg?branch=main)](https://coveralls.io/github/bodgit/n3dscrypt?branch=main)
+[![GoDoc](https://godoc.org/github.com/bodgit/n3dscrypt?status.svg)](https://godoc.org/github.com/bodgit/n3dscrypt)
+![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/bodgit/n3dscrypt)
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/bodgit/n3dscrypt.svg)](https://pkg.go.dev/github.com/bodgit/n3dscrypt)
+# n3dscrypt
 
 A Golang library for converting Nintendo 3DS ROM images between the encrypted
 and decrypted forms catalogued by the No-Intro
