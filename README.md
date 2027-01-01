@@ -5,10 +5,8 @@
 A Golang library for converting Nintendo 3DS ROM images between the encrypted
 and decrypted forms catalogued by the No-Intro
 `Nintendo - Nintendo 3DS (Encrypted)` and `(Decrypted)` datfiles, and for
-building CIA files from them to install on a console.
-
-The package is named `n3dscrypt`, as a Go package name can't start with a
-digit.
+building CIA files from them to install on a console, with a command-line
+tool that does the same.
 
 A cartridge image is an NCSD container of NCCH partitions, whose extended
 header, ExeFS and RomFS are encrypted with AES-128-CTR. Every byte is
@@ -89,6 +87,39 @@ func cia(certsDB io.Reader, rom *os.File, out io.Writer, keys *n3dscrypt.Keys) e
 	return n3dscrypt.WriteCIA(out, rom, fi.Size(), certs, keys)
 }
 ```
+
+## Command line
+
+```sh
+go install github.com/bodgit/n3dscrypt/cmd/n3dscrypt@latest
+```
+
+Keys are given with `--boot9` (`-b`) for the ARM9 boot ROM and `--keys`
+(`-k`) for an `aes_keys.txt`, or the `N3DSCRYPT_BOOT9` and `N3DSCRYPT_KEYS`
+environment variables. Only encrypted partitions need keys, and only 7.x and
+New 3DS titles need the key file. The certificates for a CIA are given with
+`--certs` (`-c`) or `N3DSCRYPT_CERTS`, either a console's `certs.db` or a
+certificate chain file.
+
+```sh
+export N3DSCRYPT_BOOT9=/path/to/boot9.bin
+export N3DSCRYPT_KEYS=/path/to/aes_keys.txt
+export N3DSCRYPT_CERTS=/path/to/certs.db
+
+n3dscrypt info game.zip                    # form, method, title ID and product code
+n3dscrypt decrypt game.zip game.3ds        # from a ZIP or 7-Zip archive
+n3dscrypt encrypt game.3ds game-enc.3ds    # with the method it was encrypted with
+n3dscrypt encrypt -m new96 game.cxi out.cxi
+n3dscrypt decrypt - - < in.3ds > out.3ds   # stdin to stdout
+n3dscrypt cia game.3ds game.cia            # partitions kept as they are
+n3dscrypt cia --decrypt game.zip game.cia  # a decrypted CIA
+```
+
+A source can be a ROM, an archive containing one ROM, or `-` for stdin.
+`info` needs no keys and lists every ROM in an archive. A ROM that's already
+in the requested form, or isn't a 3DS ROM, is copied unchanged with a warning.
+`cia` reads the ROM twice, so from an archive, stdin or with `--decrypt` it
+first copies the ROM to a temporary file in `$TMPDIR`.
 
 ## Testing
 

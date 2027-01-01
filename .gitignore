@@ -13,3 +13,4 @@ certs.db
 Minerva_Myrient/
 *.aria2
 .DS_Store
+/cmd/n3dscrypt/n3dscrypt
