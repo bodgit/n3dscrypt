@@ -46,11 +46,7 @@ func xorCTR(b []byte, key, ctr [keySize]byte, off int) {
 	n.Add(n, big.NewInt(int64(off/aes.BlockSize)))
 	n.Mod(n, new(big.Int).Lsh(big.NewInt(1), 128))
 
-	var iv [aes.BlockSize]byte
-
-	n.FillBytes(iv[:])
-
-	stream := cipher.NewCTR(block, iv[:])
+	stream := cipher.NewCTR(block, n.FillBytes(make([]byte, aes.BlockSize)))
 
 	skip := make([]byte, off%aes.BlockSize)
 	stream.XORKeyStream(skip, skip)

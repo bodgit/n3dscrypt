@@ -523,12 +523,9 @@ func newStream(key, ctr [keySize]byte, skip int64) cipher.Stream {
 		hi++
 	}
 
-	var iv [aes.BlockSize]byte
+	iv := binary.BigEndian.AppendUint64(binary.BigEndian.AppendUint64(make([]byte, 0, aes.BlockSize), hi), lo)
 
-	binary.BigEndian.PutUint64(iv[:8], hi)
-	binary.BigEndian.PutUint64(iv[8:], lo)
-
-	s := cipher.NewCTR(block, iv[:])
+	s := cipher.NewCTR(block, iv)
 
 	if r := skip % aes.BlockSize; r != 0 {
 		var discard [aes.BlockSize]byte
