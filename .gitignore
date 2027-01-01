@@ -1,0 +1,15 @@
+dist/
+*.bin
+*.3ds
+*.cci
+*.cxi
+*.cfa
+*.cia
+*.zip
+*.7z
+aes_keys.txt
+cover.out
+certs.db
+Minerva_Myrient/
+*.aria2
+.DS_Store
